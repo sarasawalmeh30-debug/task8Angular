@@ -1,0 +1,23 @@
+<h2>Product Categories</h2>
+@for (category of categories; track category) {
+  <div>
+    <h3>{{ category.replace('-', ' ') | titlecase }}</h3>
+    <button (click)="showProducts(category)">
+      View Products
+    </button>
+  </div>
+}
+<hr>
+<button routerLink="/cart"> Go to Shopping Cart</button>
+<hr>
+<h2>Category Products</h2>
+@for (product of products; track product.id) {
+  <div>
+    <img [src]="product.thumbnail" width="150" [alt]="product.title">
+    <h3>{{ product.title }}</h3>
+    <p>Price: {{ product.price }} $</p>
+    <p>Brand: {{ product.brand }}</p>
+    <button [routerLink]="['/product-details', product.id]"> View Details</button>
+    <button (click)="storeService.addToCart(product)">Add to Cart</button>
+  </div>
+}

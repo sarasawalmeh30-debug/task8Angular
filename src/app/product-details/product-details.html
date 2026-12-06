@@ -1,0 +1,28 @@
+@if (product) {
+  <h2>{{ product.title }}</h2>
+  <img [src]="product.thumbnail" width="250" [alt]="product.title">
+  <p>Description: {{ product.description }}</p>
+  <p>Brand: {{ product.brand }}</p>
+  <p>Category: {{ product.category }}</p>
+  <p>Rating: {{ product.rating }}</p>
+  @if (product.stock != null) {
+    <p>Stock: {{ product.stock }}</p>
+  }
+  @if (product.dimensions || product.weight != null || product.sku) {
+    <h3>Technical Specifications</h3>
+    @if (product.sku) {
+      <p>SKU: {{ product.sku }}</p>
+    }
+    @if (product.dimensions) {
+      <p>Dimensions (W × H × D): {{ product.dimensions.width }} × {{ product.dimensions.height }} × {{ product.dimensions.depth }}</p>
+    }
+    @if (product.weight != null) {
+      <p>Weight: {{ product.weight }}</p>
+    }
+  }
+  <p>Original Price: {{ product.price | number:'1.2-2' }} $</p>
+  @if (product.discountPercentage > 0) {
+    <p>Discounted Price: {{ product.price - (product.price * product.discountPercentage / 100) | number:'1.2-2' }} $</p>
+  }
+  <button (click)="storeService.addToCart(product)">Add to Cart</button>
+}

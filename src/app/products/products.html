@@ -1,0 +1,20 @@
+<h2>Electronics Products</h2>
+<p>Products Count: {{ products.length }}</p>
+@for (product of products; track product.id) {
+  <div>
+    <img [src]="product.thumbnail" width="150" [alt]="product.title">
+    <h3>{{ product.title }}</h3>
+    <p>Price: {{ product.price | number:'1.2-2' }} $</p>
+    <p>Category: {{ product.category }}</p>
+    <p>Brand: {{ product.brand }}</p>
+    <p>Rating: {{ product.rating }}</p>
+    @if (product.discountPercentage > 0) {
+      <p>Discount: {{ product.discountPercentage }}%</p>
+    }
+    <button [routerLink]="['/product-details', product.id]">View Details</button>
+    <button (click)="storeService.addToCart(product)">Add to Cart</button>
+    <button (click)="updateProduct(product)">Update Product (PUT)</button>
+    <button (click)="updateProductPrice(product)">Update Price (PATCH)</button>
+    <button (click)="deleteProduct(product.id)">Delete Product</button>
+  </div>
+}

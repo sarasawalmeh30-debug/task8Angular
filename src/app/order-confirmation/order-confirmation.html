@@ -1,0 +1,19 @@
+<h2>Order Confirmation</h2>
+
+@if (storeService.order; as order) {
+  <p>Your order was submitted successfully.</p>
+  <p>Order ID: {{ order.id }}</p>
+  <p>Customer Name: {{ order.customer.name }}</p>
+  <p>Delivery Address: {{ order.customer.address }}</p>
+
+  <h3>Ordered Products</h3>
+  <ul>
+    @for (product of order.products; track product.id) {
+      <li>{{ product.title }} × {{ product.quantity }}</li>
+    }
+  </ul>
+  <p>Total Amount: {{ order.total | number:'1.2-2' }} $</p>
+} @else {
+  <p>No order to display.</p>
+}
+<a routerLink="/products">Back to Products</a>

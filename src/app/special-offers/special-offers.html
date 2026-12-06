@@ -1,0 +1,13 @@
+<h2>Special Offers</h2>
+<p>Products Count: {{ products.length }}</p>
+@for (product of products; track product.id) {
+  <div>
+    <img [src]="product.thumbnail" width="150" [alt]="product.title">
+    <h3>{{ product.title }}</h3>
+    <p>Original Price: {{ product.price }} $</p>
+    <p>Discounted Price:{{ product.price - (product.price * product.discountPercentage / 100) | number:'1.2-2' }} $</p>
+    <p>Discount: {{ product.discountPercentage }}%</p>
+    <button [routerLink]="['/product-details', product.id]">View Details</button>
+    <button (click)="storeService.addToCart(product)">Add to Cart</button>
+  </div>
+}

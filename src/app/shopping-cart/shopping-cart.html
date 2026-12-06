@@ -1,0 +1,18 @@
+<h2>Shopping Cart</h2>
+<p>Cart Count: {{ storeService.cart.length }}</p>
+@for (product of storeService.cart; track product.id) {
+  <div>
+    <h3>{{ product.title }}</h3>
+    <img [src]="product.thumbnail" width="100" [alt]="product.title">
+    <p>Price: {{ product.price | number:'1.2-2' }} $</p>
+    <p>Quantity: {{ product.quantity }}</p>
+    <p>Subtotal: {{ product.price * product.quantity | number:'1.2-2' }} $</p>
+  </div>
+  <hr>
+}
+<h3>Grand Total: {{ storeService.getTotal() | number:'1.2-2' }} $</h3>
+@if (storeService.cart.length > 0) {
+  <button routerLink="/checkout">Checkout</button>
+} @else {
+  <p>Your cart is empty.</p>
+}
